@@ -20,6 +20,7 @@ class TestExchangeMoveAnalytic(AccountTestInvoicingCommon):
                 "plan_id": cls.analytic_plan.id,
             }
         )
+        cls.other_currency = cls.setup_other_currency("EUR")
 
     def test_exchange_move_vals_get_invoice_analytic(self):
         invoice = self.init_invoice(
@@ -61,3 +62,31 @@ class TestExchangeMoveAnalytic(AccountTestInvoicingCommon):
             "Without analytic on the invoice the exchange line must not set "
             "a distribution.",
         )
+
+    def test_exchange_move_from_foreign_currency_reconciliation(self):
+        # Rate 3.0 on the invoice date and 2.0 on the payment date: paying the
+        # invoice creates an exchange difference move.
+        invoice = self._create_invoice_one_line(
+            price_unit=300.0,
+            product_id=self.product_a,
+            tax_ids=[],
+            currency_id=self.other_currency,
+            invoice_date="2016-01-01",
+        )
+        invoice.invoice_line_ids.analytic_distribution = {
+            str(self.analytic_account.id): 100
+        }
+        invoice.action_post()
+        self._register_payment(invoice, payment_date="2017-01-01")
+        self.assertEqual(invoice.payment_state, "paid")
+        exchange_move = invoice.line_ids.matched_credit_ids.exchange_move_id
+        self.assertEqual(len(exchange_move), 1)
+        exchange_line = exchange_move.line_ids.filtered(
+            lambda line: line.account_id.account_type != "asset_receivable"
+        )
+        self.assertEqual(
+            exchange_line.analytic_distribution,
+            {str(self.analytic_account.id): 100},
+        )
+        receivable_line = exchange_move.line_ids - exchange_line
+        self.assertFalse(receivable_line.analytic_distribution)
