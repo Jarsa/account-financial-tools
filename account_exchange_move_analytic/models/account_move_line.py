@@ -30,7 +30,5 @@ class AccountMoveLine(models.Model):
             # The counterpart of the fixed line carries reconciled_lines_ids;
             # the other one is the exchange gain/loss line.
             if "reconciled_lines_ids" not in vals:
-                vals.setdefault(
-                    "analytic_distribution", invoice_lines[0].analytic_distribution
-                )
+                vals["analytic_distribution"] = invoice_lines[0].analytic_distribution
         return res

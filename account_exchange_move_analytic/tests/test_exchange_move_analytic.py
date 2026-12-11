@@ -64,6 +64,8 @@ class TestExchangeMoveAnalytic(AccountTestInvoicingCommon):
         )
         self.assertEqual(fixed_line.move_id, invoice)
         self.assertEqual(gain_loss_line.analytic_distribution, self.distribution)
+        counterpart_line = gain_loss_line.move_id.line_ids - gain_loss_line
+        self.assertFalse(counterpart_line.analytic_distribution)
 
     def test_vendor_bill(self):
         invoice, fixed_line, gain_loss_line = self._pay_invoice(
@@ -71,6 +73,8 @@ class TestExchangeMoveAnalytic(AccountTestInvoicingCommon):
         )
         self.assertNotEqual(fixed_line.move_id, invoice)
         self.assertEqual(gain_loss_line.analytic_distribution, self.distribution)
+        counterpart_line = gain_loss_line.move_id.line_ids - gain_loss_line
+        self.assertFalse(counterpart_line.analytic_distribution)
 
     def test_invoice_without_analytic(self):
         _invoice, _fixed_line, gain_loss_line = self._pay_invoice(
