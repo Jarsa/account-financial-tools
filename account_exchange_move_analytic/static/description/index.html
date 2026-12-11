@@ -378,6 +378,10 @@ ul.auto-toc {
 <p>With this module, when a user make a payment that triggers an exchange
 rate move, the module will define the analytic account in the exchange
 move line.</p>
+<p>The distribution is taken from the invoice reconciled by the payment, no
+matter which of both lines is the one fixed by the exchange difference.
+If the invoice has several lines with different analytic distributions,
+the distribution of the first one is used.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -394,7 +398,7 @@ move line.</p>
 </div>
 <div class="section" id="configuration">
 <h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
-<p>Yoy don’t need to do anything, the module will do it for you.</p>
+<p>You don’t need to do anything, the module will do it for you.</p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
