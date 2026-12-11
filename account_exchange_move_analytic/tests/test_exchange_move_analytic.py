@@ -39,7 +39,8 @@ class TestExchangeMoveAnalytic(AccountTestInvoicingCommon):
         self.assertEqual(
             line_vals[1]["analytic_distribution"],
             {str(self.analytic_account.id): 100},
-            "The exchange gain/loss line must take the analytic distribution from the invoice lines.",
+            "The exchange gain/loss line must take the analytic distribution "
+            "from the invoice lines.",
         )
 
     def test_exchange_move_vals_no_analytic(self):
@@ -57,5 +58,6 @@ class TestExchangeMoveAnalytic(AccountTestInvoicingCommon):
         self.assertNotIn(
             "analytic_distribution",
             line_vals[1],
-            "Without analytic on the invoice the exchange line must not set a distribution.",
+            "Without analytic on the invoice the exchange line must not set "
+            "a distribution.",
         )
